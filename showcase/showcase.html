@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T3-Chat Showcase</title>
+<style>
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../html/fonts/lato-400.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: italic;
+    font-weight: 400;
+    src: url('../html/fonts/lato-400-italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../html/fonts/lato-700.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Lato';
+    font-style: italic;
+    font-weight: 700;
+    src: url('../html/fonts/lato-700-italic.woff2') format('woff2');
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+    font-family: Lato, "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(900px 600px at 8% 4%, rgba(128, 203, 196, 0.16), transparent 62%),
+        radial-gradient(800px 620px at 96% 92%, rgba(200, 162, 218, 0.14), transparent 60%),
+        radial-gradient(700px 500px at 70% 8%, rgba(102, 187, 106, 0.07), transparent 60%),
+        linear-gradient(135deg, #070b10 0%, #0b1118 48%, #0a0f15 100%);
+}
+
+/* 背景细网格 + 暗角 */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 78%);
+            mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 78%);
+}
+body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
+}
+
+/* ==================== 左侧文案 ==================== */
+.left {
+    position: absolute;
+    left: 76px;
+    top: 62px;
+    width: 590px;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border: 1px solid rgba(128, 203, 196, 0.35);
+    border-radius: 999px;
+    background: rgba(128, 203, 196, 0.08);
+    color: #a9ded8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+.tag .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #80cbc4;
+    box-shadow: 0 0 10px #80cbc4;
+}
+
+h1 {
+    margin-top: 26px;
+    font-size: 104px;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(100deg, #ffffff 0%, #d7f3f0 42%, #80cbc4 78%, #c8a2da 105%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 28px rgba(128, 203, 196, 0.18));
+}
+h1 span { color: #80cbc4; -webkit-text-fill-color: #80cbc4; }
+
+.subtitle {
+    margin-top: 16px;
+    font-size: 21px;
+    color: rgba(255, 255, 255, 0.74);
+    letter-spacing: 0.6px;
+}
+.subtitle b { color: #fff; font-weight: 700; }
+
+.divider {
+    margin: 28px 0 24px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(128, 203, 196, 0.55), rgba(255, 255, 255, 0.10) 55%, transparent);
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.feature .ico {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.045);
+}
+.feature .ico svg { width: 21px; height: 21px; }
+.feature .txt { display: flex; flex-direction: column; gap: 2px; }
+.feature .t { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+.feature .d { font-size: 13.5px; color: rgba(255, 255, 255, 0.56); letter-spacing: 0.2px; }
+
+.ico-teal   { color: #80cbc4; border-color: rgba(128, 203, 196, 0.32) !important; background: rgba(128, 203, 196, 0.10) !important; }
+.ico-purple { color: #c8a2da; border-color: rgba(200, 162, 218, 0.32) !important; background: rgba(200, 162, 218, 0.10) !important; }
+.ico-orange { color: #ffb74d; border-color: rgba(255, 183, 77, 0.32) !important; background: rgba(255, 183, 77, 0.10) !important; }
+.ico-blue   { color: #a7c5e8; border-color: rgba(167, 197, 232, 0.32) !important; background: rgba(167, 197, 232, 0.10) !important; }
+.ico-green  { color: #66bb6a; border-color: rgba(102, 187, 106, 0.32) !important; background: rgba(102, 187, 106, 0.10) !important; }
+.ico-pink   { color: #e1bee7; border-color: rgba(225, 190, 231, 0.32) !important; background: rgba(225, 190, 231, 0.10) !important; }
+
+/* ==================== 右侧游戏画面模拟 ==================== */
+.stage {
+    position: absolute;
+    left: 700px;
+    top: 58px;
+    width: 840px;
+    height: 784px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    z-index: 2;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background:
+        radial-gradient(520px 340px at 78% 26%, rgba(255, 170, 90, 0.20), transparent 64%),
+        radial-gradient(480px 360px at 24% 74%, rgba(70, 140, 200, 0.24), transparent 66%),
+        radial-gradient(380px 300px at 84% 82%, rgba(200, 120, 210, 0.16), transparent 66%),
+        linear-gradient(160deg, #16212b 0%, #0d151d 42%, #101a22 68%, #0a1016 100%);
+}
+/* 模拟远处虚化灯光 */
+.stage .bokeh {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(18px);
+    opacity: 0.55;
+}
+.b1 { width: 90px; height: 90px; left: 620px; top: 110px; background: rgba(255, 176, 80, 0.55); }
+.b2 { width: 56px; height: 56px; left: 548px; top: 250px; background: rgba(255, 120, 90, 0.45); }
+.b3 { width: 120px; height: 120px; left: 120px; top: 560px; background: rgba(80, 170, 230, 0.38); }
+.b4 { width: 46px; height: 46px; left: 300px; top: 640px; background: rgba(220, 140, 230, 0.4); }
+.b5 { width: 70px; height: 70px; left: 690px; top: 560px; background: rgba(120, 220, 200, 0.3); }
+
+.stage .hud {
+    position: absolute;
+    right: 22px;
+    top: 20px;
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+}
+.stage .hud span {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(8, 12, 16, 0.5);
+}
+
+/* ==================== 聊天框（与 T3-Chat 实际样式一致） ==================== */
+#chat-wrapper {
+    position: absolute;
+    left: 34px;
+    top: 32px;
+    width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.34;
+    -webkit-font-smoothing: antialiased;
+}
+#chat-log {
+    list-style: none;
+    height: 306px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.msg {
+    padding: 1px 0 1px 1.5rem;
+    text-indent: -1.5rem;
+    margin-bottom: 3px;
+    font-size: 15px;
+    line-height: 1.34;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.8);
+    overflow-wrap: anywhere;
+}
+.msg-time { color: rgba(255, 255, 255, 0.4); font-size: 11px; margin-right: 2px; }
+.sender-name { color: #fff; font-weight: 700; }
+.sender-meta { color: #fff; opacity: 0.82; }
+.sender-meta .msg-id { font-size: 12px; }
+.msg-text { color: #fff; font-weight: 400; }
+.msg-text-bold { font-weight: 700; letter-spacing: 0.2px; }
+.msg-text-italic { font-style: italic; }
+.msg-notice {
+    display: block;
+    text-align: center;
+    background: rgba(34, 34, 34, 0.4);
+    border-radius: 7px;
+    padding: 5px 0;
+    color: #e8e8e8;
+    text-indent: 0;
+}
+.msg-notice-blue { background: rgba(33, 89, 160, 0.4); }
+.msg-image-wrap { display: flex; flex-wrap: wrap; align-items: flex-start; margin-top: 4px; text-indent: 0; }
+.msg-image {
+    display: block;
+    max-width: 168px;
+    max-height: 88px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+#chat-bottom { display: flex; flex-direction: column; }
+#chat-attach {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    width: fit-content;
+    background: rgba(10, 14, 18, 0.55);
+    border: 1px solid rgba(128, 203, 196, 0.35);
+    border-radius: 6px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+#chat-attach img {
+    height: 46px;
+    max-width: 82px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+#chat-attach .meta { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(255, 255, 255, 0.55); }
+#chat-attach .rm { color: #ff8a80; font-size: 13px; }
+
+#chat-input-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(10, 14, 18, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 6px;
+    padding: 9px 12px;
+}
+#chat-play-icon { color: #fff; font-size: 13px; margin-right: 12px; text-shadow: 0 0 2px rgba(0, 0, 0, 0.8); }
+#chat-input-wrap { position: relative; flex: 1; min-height: 21px; overflow: hidden; }
+#chat-input {
+    display: block;
+    width: 100%;
+    height: 21px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 15px;
+    line-height: 21px;
+    font-family: inherit;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.8);
+}
+#chat-emoji-btn { color: #fff; font-size: 15px; margin-left: 10px; opacity: 0.75; }
+
+/* ==================== 原图灯箱卡片 ==================== */
+.lightbox-card {
+    position: absolute;
+    right: 26px;
+    bottom: 28px;
+    width: 384px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(8, 12, 16, 0.82);
+    border: 1px solid rgba(128, 203, 196, 0.35);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 26px rgba(128, 203, 196, 0.12);
+}
+.lightbox-card .cap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    color: rgba(255, 255, 255, 0.62);
+}
+.lightbox-card .cap b { color: #a9ded8; font-weight: 700; }
+.lightbox-card img {
+    display: block;
+    width: 100%;
+    height: 194px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.lightbox-card .foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.42);
+}
+.lightbox-card .foot b { color: #80cbc4; font-weight: 700; }
+
+/* 底部小标注 */
+.badge-row {
+    position: absolute;
+    left: 76px;
+    bottom: 44px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+.badge-row span {
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.035);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.56);
+    letter-spacing: 0.4px;
+}
+.badge-row b { color: #80cbc4; font-weight: 700; }
+</style>
+</head>
+<body>
+    <div class="left">
+        <div class="tag"><span class="dot"></span>FiveM · Standalone · NUI Chat</div>
+        <h1>T3<span>-</span>CHAT</h1>
+        <div class="subtitle">A lightweight, all-in-one <b>chat box for RP servers</b></div>
+        <div class="divider"></div>
+        <div class="features">
+            <div class="feature">
+                <div class="ico ico-teal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="txt">
+                    <div class="t">Six RP Channels</div>
+                    <div class="d">/me /do /say /civ /gooc /radio with auto colors &amp; range control</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="ico ico-purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </div>
+                <div class="txt">
+                    <div class="t">Image Messages</div>
+                    <div class="d">Up to 3 per message — thumbnails save bandwidth, click for full size</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="ico ico-orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+                </div>
+                <div class="txt">
+                    <div class="t">Multiline Input</div>
+                    <div class="d">Shift+Enter for a new line; auto-growing input with inner scroll</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="ico ico-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+                </div>
+                <div class="txt">
+                    <div class="t">Smart Autocomplete</div>
+                    <div class="d">Type / for suggestions, Tab to complete, ↑↓ history, pagination</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="ico ico-green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+                </div>
+                <div class="txt">
+                    <div class="t">Emoji Picker &amp; Unread Badge</div>
+                    <div class="d">One-click emojis; capsule badge for new messages while scrolled up</div>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="ico ico-pink">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div class="txt">
+                    <div class="t">Zero Dependencies</div>
+                    <div class="d">No ESX / QBCore / database required — standalone and plug-and-play</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stage">
+        <div class="bokeh b1"></div>
+        <div class="bokeh b2"></div>
+        <div class="bokeh b3"></div>
+        <div class="bokeh b4"></div>
+        <div class="bokeh b5"></div>
+        <div class="hud"><span>T3-Chat</span><span>NUI</span></div>
+
+        <div id="chat-wrapper">
+            <ul id="chat-log">
+                <li class="msg"><span class="msg-time">[20:41]</span><span class="sender-name">Aiden Carter</span><span class="sender-meta"> [23]:</span> <span class="msg-text" style="color:#ffffff">Evening, anyone around the docks?</span> <span class="sender-meta">(4m)</span></li>
+                <li class="msg"><span class="msg-text msg-text-italic" style="color:#c8a2da">* </span><span class="sender-name msg-text-italic" style="color:#c8a2da">Mia Chen</span><span class="sender-meta msg-text-italic" style="color:#c8a2da"> [17]</span> <span class="msg-text msg-text-italic" style="color:#c8a2da">waves hello</span> <span class="sender-meta">(4m)</span></li>
+                <li class="msg"><span class="msg-text msg-text-italic" style="color:#e1bee7">* Wet boardwalk glows under the neon lights.</span> <span class="sender-meta msg-text-italic" style="color:#e1bee7">((Mia Chen))</span> <span class="sender-meta">(4m)</span></li>
+                <li class="msg"><span class="msg-time">[20:42]</span><span class="sender-name">Aiden Carter</span><span class="sender-meta"> [23]</span><span class="sender-meta">: <span style="color:#ce93d8">[Image]</span></span> <span class="msg-text" style="color:#ffffff">Check out this photo</span> <span class="sender-meta">(4m)</span><div class="msg-image-wrap"><img class="msg-image" src="sent-image.png" alt=""></div></li>
+                <li class="msg"><span class="msg-text msg-text-bold" style="color:#66bb6a">[Radio] </span><span class="sender-name" style="color:#66bb6a">Dispatch</span><span class="sender-meta" style="color:#66bb6a"> [1]</span><span class="sender-meta" style="color:#66bb6a">:</span> <span class="msg-text" style="color:#66bb6a">Patrol units please report to Warehouse 3</span></li>
+                <li class="msg"><span class="msg-text msg-text-italic" style="color:#a7c5e8">(( <span style="font-weight:700">Leo Park</span> [41]: Tonight's event starts at 9 PM ))</span></li>
+                <li class="msg"><span class="msg-notice msg-notice-blue">Ethan Wong joined the server</span></li>
+            </ul>
+
+            <div id="chat-bottom">
+                <div id="chat-attach">
+                    <img src="sent-image.png" alt="">
+                    <div class="meta"><span>1 image · Enter to send</span><span class="rm">✕</span></div>
+                </div>
+                <div id="chat-input-bar">
+                    <span id="chat-play-icon">&#9654;</span>
+                    <div id="chat-input-wrap">
+                        <div id="chat-input">Check out this photo</div>
+                    </div>
+                    <span id="chat-emoji-btn">&#128512;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox-card">
+            <div class="cap"><span>Click thumbnail · <b>Full-size lightbox</b></span><span>ESC to close</span></div>
+            <img src="sent-image.png" alt="">
+            <div class="foot"><span>Loaded on demand · saves broadcast bandwidth</span><b>1920px JPEG</b></div>
+        </div>
+    </div>
+
+    <div class="badge-row">
+        <span><b>T</b> Open chat</span>
+        <span><b>L</b> Always / Messages only</span>
+        <span><b>Tab</b> Autocomplete</span>
+        <span><b>Ctrl+V</b> Paste image</span>
+    </div>
+</body>
+</html>

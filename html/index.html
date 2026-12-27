@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="chat-wrapper">
+        <ul id="chat-log"></ul>
+
+        <!-- 未读消息浮标：极简胶囊（下箭头 + 条数），点击平滑回到底部 -->
+        <button id="chat-newmsg" type="button" aria-label="跳到最新消息" title="跳到最新消息">
+            <svg class="newmsg-icon" viewBox="0 0 24 24" width="11" height="11" fill="none"
+                 stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+            </svg>
+            <span id="chat-newmsg-count">0</span><span class="newmsg-label">条新消息</span>
+        </button>
+
+        <div id="chat-lightbox"><img id="chat-lightbox-img" alt=""></div>
+
+        <div id="chat-bottom">
+            <div id="chat-attach">
+                <div id="chat-attach-list"></div>
+                <div id="chat-attach-meta">
+                    <span id="chat-attach-info"></span>
+                    <span id="chat-attach-remove" title="全部移除">&#10005;</span>
+                </div>
+            </div>
+
+            <div id="chat-input-bar">
+                <span id="chat-play-icon">&#9654;</span>
+                <div id="chat-input-wrap">
+                    <textarea id="chat-input" rows="1" maxlength="320" autocomplete="off" spellcheck="false"></textarea>
+                    <div id="chat-hint"><span id="chat-hint-text"></span></div>
+                </div>
+                <span id="chat-emoji-btn" title="表情">&#128512;</span>
+            </div>
+
+            <div id="chat-emoji"></div>
+            <div id="chat-suggest"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
