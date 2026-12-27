@@ -1,24 +1,24 @@
 # T3-Chat
 
-A standalone NUI chat box for FiveM RP servers. It runs without ESX, QBCore, ox_lib or a database.
+A chat box for FiveM roleplay servers. It runs on its own: no ESX, QBCore, ox_lib or database.
 
 ![T3-Chat showcase](showcase/showcase.png)
 
 ## Features
 
-- **RP channels.** `/me`, `/do`, `/say`, `/civ`, `/gooc` and `/radio`, each with its own text color and visibility range.
-- **Image messages.** Up to three images per message, with compressed thumbnails in chat and a full-size lightbox that loads the original only when opened.
-- **Multiline input.** `Shift+Enter` adds a line, the input grows up to five rows, and longer messages scroll inside the field.
-- **Command completion.** Type `/` for suggestions, `Tab` to complete, `↑`/`↓` for history. The list is paginated so it does not cover the chat.
-- **Emoji and unread badge.** The smiley button inserts emojis. New messages arriving while you read older ones are counted in a badge above the input.
-- **Display modes.** Press `L` while the chat is closed to switch between always visible and messages only.
-- **No framework required.** Character names are read from ESX, QBCore, Qbox or ox_core when present; otherwise the player nickname is used.
-- **Drop-in compatibility.** Handles `chat:addMessage`, `chat:addSuggestion` and commands registered by other resources.
+- **Six channels.** Nearby chat, `/say`, `/civ`, `/me`, `/do`, global `/gooc` and `/radio`. Each has its own text color, and `/say` reaches twice as far as normal speech.
+- **Image messages.** Up to 3 images per message. Chat shows 640px thumbnails; clicking one loads the 1920px original from the server cache on demand.
+- **Multiline input.** `Shift+Enter` starts a new line. The input grows to 5 rows, then scrolls inside the field.
+- **Command completion.** Type `/` to list commands, `Tab` to complete, `↑`/`↓` for history. Suggestions show 7 per page so the list stays clear of the chat log.
+- **Emoji and unread badge.** The smiley button opens an emoji picker. When new messages arrive while you are scrolled up, a badge above the input counts them.
+- **Display modes.** Press `L` while the chat is closed to switch between always visible and messages only. Messages hide after 4 seconds by default.
+- **Works with or without a framework.** Character names are read from `qbx_core`, `qb-core`, `es_extended` or `ox_core` when present; otherwise the player nickname is used.
+- **Drop-in events.** Other resources can still call `chat:addMessage` and `chat:addSuggestion`, and their registered commands appear in completion.
 
 ## Install
 
 1. Copy `T3-Chat` into your server's `resources` directory.
-2. Stop or remove the default `chat` resource to avoid duplicate input and overlapping messages.
+2. Stop or remove the default `chat` resource so there is only one input.
 3. Add `ensure T3-Chat` to `server.cfg`.
 4. Restart the server.
 
@@ -26,44 +26,43 @@ A standalone NUI chat box for FiveM RP servers. It runs without ESX, QBCore, ox_
 
 | Key | Action |
 | --- | --- |
-| `T` | Open chat (rebindable in GTA key bindings) |
+| `T` | Open chat (rebindable in GTA settings) |
 | `Enter` | Send |
 | `Shift+Enter` | New line |
 | `Esc` | Close chat |
-| `/` | Show command suggestions |
+| `/` | Command suggestions |
 | `Tab` | Complete suggestion |
-| `↑` / `↓` | Command history |
-| `Ctrl+V` | Paste an image |
-| `L` | Toggle always visible / messages only (chat closed) |
+| `↑` `↓` | Command history |
+| `Ctrl+V` | Paste image |
+| `L` | Toggle always visible / messages only, chat closed |
 
 ## Commands
 
-| Command | Type | Visibility |
-| --- | --- | --- |
-| `/say <message>` | Shout | Nearby, longer range |
-| `/civ <message>` | Civilian chat | Nearby |
-| `/me <action>` | Action | Nearby, italic |
-| `/do <description>` | Scene description | Nearby |
-| `/gooc <message>` | Global OOC | Server-wide |
-| `/radio <message>` | Radio | Server-wide, `[Radio]` prefix |
+| Command | Sent as | Who sees it | Default color |
+| --- | --- | --- | --- |
+| `/say <message>` | Shout | Nearby, 40 m | `#ffb74d` |
+| `/civ <message>` | Civilian chat | Nearby, 20 m | `#b0c4de` |
+| `/me <action>` | Action | Nearby, 20 m | `#c8a2da` |
+| `/do <description>` | Scene description | Nearby, 20 m | `#e1bee7` |
+| `/gooc <message>` | Global OOC | Server-wide | `#a7c5e8` |
+| `/radio <message>` | Radio, `[Radio]` prefix | Server-wide | `#66bb6a` |
 
-Text without a command is sent as a normal nearby message.
+Text without a command is nearby chat at 20 m in `#ffffff`.
 
 ## Configuration
 
 All options are in [`config.lua`](config.lua).
 
-| Section | Keys |
-| --- | --- |
-| Commands | `Command`, `CommandDesc` — command names and autocomplete descriptions |
-| Input | `Keybind`, `MultilineRows`, `Hint` — open key, row limit, rotating placeholder tips |
-| Display | `DisplayModeKey`, `DisplayModeDefault`, `MessageTime`, `MaxVisibleMessages`, `ShowTimestamps` |
-| Range | `SayDistance`, `ShoutDistance` — nearby and shout distances in meters |
-| Colors | `KindColors` — text color per message type |
-| Anti-spam | `AntiSpamInterval` — send cooldown in milliseconds, `0` disables it |
-| Suggestions | `MaxSuggestions`, `SuggestionBlacklist` — completion cap and filtered command names |
-| Images | `Image` — per-message limit, compression, cache lifetime, chunk size |
-| Join / leave | `JoinLeave` — enable flag and message formats |
+| Area | Keys | What they set |
+| --- | --- | --- |
+| Commands | `Command`, `CommandDesc` | Command names and the descriptions shown in completion |
+| Keys | `Keybind`, `DisplayModeKey`, `DisplayModeDefault`, `MultilineRows` | Open key, display-mode key and default mode, input row limit |
+| Chat | `SayDistance`, `ShoutDistance`, `MessageTime`, `MaxVisibleMessages`, `AntiSpamInterval`, `ShowTimestamps` | Ranges in meters, hide delay, visible lines, send cooldown, timestamps |
+| Colors | `KindColors` | Text color per message type |
+| Completion | `MaxSuggestions`, `SuggestionBlacklist` | Candidate cap and command names to skip |
+| Images | `Image` | Per-message limit, thumbnail and original size, cache lifetime, chunk size |
+| Hints | `Hint` | Tips that rotate in the empty input |
+| Join / leave | `JoinLeave` | Enable flag and message formats |
 
 ## Files
 
